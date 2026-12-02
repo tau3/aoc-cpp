@@ -1,39 +1,34 @@
 #include "day1.hpp"
-#include <cstddef>
+#include <set>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
-namespace Day1 {
+using namespace std;
 
-int solve_pt1(const std::string &input) {
-  int result = 0;
-
-  const size_t size = input.size();
-  for (size_t i = 0; i < size; i++) {
-    const size_t next_index = (i + 1) % size;
-
-    const char current = input[i];
-    const char next = input[next_index];
-    if (current == next) {
-      result += (current - '0');
+long solve(const vector<string> &input) {
+  unordered_map<int, int> counts;
+  for (const string &line : input) {
+    const int val = stoi(line);
+    if (counts.find(val) == counts.end()) {
+      counts.insert(val, 1);
+    } else {
+      counts[val]++;
     }
   }
-  return result;
-}
 
-int solve_pt2(const std::string &input) {
-  int result = 0;
-
-  const size_t size = input.size();
-  const size_t half = size / 2;
-  for (size_t i = 0; i < size; i++) {
-    const size_t next_index = (i + half) % size;
-
-    const char current = input[i];
-    const char next = input[next_index];
-    if (current == next) {
-      result += (current - '0');
-    }
+  set<pair<int, int>> kek;
+  for (const auto &[k, v] : counts) {
+    kek.insert({v, k});
   }
+
+  long result = 1;
+
+  auto it = kek.begin();
+  for (int i = 0; i < 3; i++) {
+    result *= it->second;
+    it++;
+  }
+
   return result;
 }
-
-} // namespace Day1

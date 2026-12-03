@@ -8,7 +8,7 @@ using namespace Day2;
 using namespace std;
 
 int main() {
-  // const vector<string> input = util::read_file("../day1_input");
+  const vector<string> input = util::read_file("../day2_input");
   // clang-format off
   // const vector<string> input = {
   // };
@@ -17,9 +17,7 @@ int main() {
   // assert(!input.empty());
   // cout << solve(input) << endl;
 
-  cout << (solve("roygbv") == 11) << endl;
-  // cout << (solve("vbgyor") == 30) << endl;
-  // cout << (solve("vvvvvv") == 35) << endl;
+  cout << (solve(input[0])) << endl;
 
   return 0;
 }

@@ -7,7 +7,8 @@ namespace Day2 {
 
 using namespace std;
 
-size_t solve(const string &program);
+size_t solve_pt1(const string &program);
+size_t solve_pt2(string &program);
 
 } // namespace Day2
 

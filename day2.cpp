@@ -1,21 +1,37 @@
 #include "day2.hpp"
+#include <algorithm>
 #include <cstddef>
+#include <iostream>
 #include <string>
 
 namespace Day2 {
 
-size_t solve(const string &program) {
-  const string pattern = "roygbv";
-  const size_t pattern_length = pattern.size();
+static const string PATTERN = "roygbv";
+
+size_t solve_pt1(const string &program) {
+  const size_t pattern_length = PATTERN.size();
 
   size_t result = 0;
   for (const char c : program) {
     result++;
-    while (pattern[result % pattern_length] != c) {
+    while (PATTERN[result % pattern_length] != c) {
       result++;
     }
   }
   return result;
+}
+
+size_t solve_pt2(string &program) {
+  sort(program.begin(), program.end(), [](const char left, const char right) {
+    if (left == 'r') {
+      return true;
+    }
+    if (right == 'r') {
+      return false;
+    }
+    return PATTERN.find(left) > PATTERN.find(right);
+  });
+  return solve_pt1(program);
 }
 
 } // namespace Day2

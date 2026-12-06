@@ -14,10 +14,9 @@ int main() {
   // };
   // clang-format on
 
-  // assert(!input.empty());
-  // cout << solve(input) << endl;
-
-  cout << (solve(input[0])) << endl;
+  assert(!input.empty());
+  string prog = input[0];
+  cout << solve_pt2(prog) << endl;
 
   return 0;
 }

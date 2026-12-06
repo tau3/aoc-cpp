@@ -1,7 +1,6 @@
 #include "day2.hpp"
 #include <algorithm>
 #include <cstddef>
-#include <iostream>
 #include <string>
 
 namespace Day2 {
@@ -22,15 +21,16 @@ size_t solve_pt1(const string &program) {
 }
 
 size_t solve_pt2(string &program) {
-  sort(program.begin(), program.end(), [](const char left, const char right) {
-    if (left == 'r') {
-      return true;
-    }
-    if (right == 'r') {
-      return false;
-    }
-    return PATTERN.find(left) > PATTERN.find(right);
-  });
+  stable_sort(program.begin(), program.end(),
+              [](const char left, const char right) {
+                if (left == 'r') {
+                  return true;
+                }
+                if (right == 'r') {
+                  return false;
+                }
+                return PATTERN.find(left) > PATTERN.find(right);
+              });
   return solve_pt1(program);
 }
 

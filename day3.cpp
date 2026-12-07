@@ -17,27 +17,26 @@ int solve(const vector<string> &input) {
       if (c == '.') {
         continue;
       }
-      Point left_top = Point(row, col);
       for (int i = col + 1; i < height; i++) {
-        if (input[row][i] == '#') {
-          Point right_top = Point(row, i);
-          const int r = i - col;
-          Point left_bottom = Point(row + r, col);
-          if (left_bottom.row >= height) {
-            continue;
-          }
-          if (input[left_bottom.row][left_bottom.col] != '#') {
-            continue;
-          }
-          Point right_bottom = Point(row + r, col + r);
-          if (right_bottom.col >= width) {
-            continue;
-          }
-          if (input[right_bottom.row][right_bottom.col] != '#') {
-            continue;
-          }
-          result++;
+        if (input[row][i] == '.') {
+          continue;
         }
+        const int square_size = i - col;
+        const int left_bottom_row = row + square_size;
+        if (left_bottom_row >= height) {
+          continue;
+        }
+        if (input[left_bottom_row][col] != '#') {
+          continue;
+        }
+        const int right_bottom_col = col + square_size;
+        if (right_bottom_col >= width) {
+          continue;
+        }
+        if (input[left_bottom_row][right_bottom_col] != '#') {
+          continue;
+        }
+        result++;
       }
     }
   }

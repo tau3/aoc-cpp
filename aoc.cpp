@@ -8,19 +8,21 @@ using namespace Day3;
 using namespace std;
 
 int main() {
-  const vector<string> input = util::read_file("day3_input");
+  // const vector<string> input = util::read_file("day3_input");
   // clang-format off
-  // const vector<string> input = {
-  //   "#####",
-  //   "#####",
-  //   "#####",
-  //   "#####",
-  //   "#####",
-  // };
+  const vector<string> input = {
+    "..#....",
+    "....#..",
+    ".#....#",
+    "...#...",
+    "#....#.",
+    "..#....",
+    "....#..",
+  };
   // clang-format on
 
   assert(!input.empty());
-  cout << solve(input) << endl;
+  cout << solve_pt2(input) << endl;
 
   return 0;
 }

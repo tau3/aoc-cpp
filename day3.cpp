@@ -65,7 +65,7 @@ int solve_pt2(const vector<string> &input) {
               continue;
             }
 
-            const int left_bottom_row = right_bottom_row - v_shift;
+            // const int left_bottom_row = right_bottom_row - v_shift;
             const int left_bottom_col = right_bottom_col - h_shift;
             if (left_bottom_col < 0) {
               continue;

@@ -1,10 +1,10 @@
-#include "day3.hpp"
+#include "day4.hpp"
 #include "util.hpp"
 #include <cassert>
 #include <ostream>
 #include <vector>
 
-using namespace Day3;
+using namespace Day4;
 using namespace std;
 
 int main() {
@@ -22,7 +22,7 @@ int main() {
   // clang-format on
 
   assert(!input.empty());
-  cout << solve_pt2(input) << endl;
+  cout << solve(input) << endl;
 
   return 0;
 }

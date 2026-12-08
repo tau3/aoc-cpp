@@ -1,43 +1,38 @@
 #include "day4.hpp"
 
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 namespace Day4 {
 
-size_t solve(const string &barcode) {
-  const size_t size = barcode.size();
-  size_t result = size;
-
-  for (size_t i = 2; i < size / 2; i++) {
-    if (size % i != 0) {
-      continue;
-    }
-
-    const size_t block_size = size / i;
-    bool match = true;
-    for (size_t j = 0; j < block_size; j++) {
-      if (!match) {
-        break;
+bool check_result(const string &barcode, const size_t length) {
+  for (size_t i = 0; i < length; i++) {
+    char c = barcode[i];
+    size_t j = i + length;
+    while (j < barcode.size()) {
+      if (c == '?') {
+        c = barcode[j];
+        continue;
       }
 
-      char c = barcode[j];
-      size_t k = j + block_size;
-      while (k < size) {
-        if (c == '?') {
-          c = barcode[k];
-        } else if (barcode[k] != c) {
-          match = false;
-          break;
-        }
+      if (barcode[j] != c) {
+        return false;
       }
-    }
-    if (match) {
-      result = block_size;
     }
   }
-  return result;
+  return true;
+}
+
+size_t solve(const string &barcode) {
+  for (size_t i = 1; i < barcode.size(); i++) {
+    if (check_result(barcode, i)) {
+      return i;
+    }
+  }
+
+  throw runtime_error("unreachable");
 }
 
 void solve(const vector<string> &input) {}

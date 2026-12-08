@@ -1,6 +1,7 @@
 #include "day4.hpp"
 
 #include <cstddef>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -12,14 +13,22 @@ bool check_result(const string &barcode, const size_t length) {
     char c = barcode[i];
     size_t j = i + length;
     while (j < barcode.size()) {
-      if (c == '?') {
-        c = barcode[j];
+      if ((c == '?') || (barcode[j] == '?')) {
+        j += length;
         continue;
       }
 
-      if (barcode[j] != c) {
+      if ((c == '?') && (barcode[j] != '?')) {
+        c = barcode[j];
+        j += length;
+        continue;
+      }
+
+      if (c != barcode[j]) {
+        cout << length << " fails at " << j << endl;
         return false;
       }
+      j += length;
     }
   }
   return true;
